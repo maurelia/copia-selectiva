@@ -17,7 +17,7 @@ import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-VERSION = '1.0'
+VERSION = '1.1'
 
 # Extensiones por categoría pesada; las marcadas por defecto se excluyen.
 CATEGORIAS = [
@@ -33,8 +33,11 @@ CATEGORIAS = [
 # Nombres de carpeta que se desmarcan solos al analizar (el usuario puede volver a marcarlas).
 PALABRAS_CARPETA = {
     'nube', 'nubes', 'ortofoto', 'ortofotos', 'orto', 'ortomosaico', 'ortomosaicos',
-    'dem', 'dems', 'dsm', 'dtm', 'mde', 'mdt', 'lidar', 'las', 'laz', 'raster',
+    'dem', 'dems', 'dsm', 'dtm', 'mde', 'mdt', 'lidar', 'laz', 'raster',
 }
+# «las» también es artículo («Plan de las obras»): solo cuenta como nube si el resto
+# del nombre son números o estas palabras («01.LAS», «Archivos LAS 260902»).
+ACOMPANAN_LAS = {'archivo', 'archivos', 'formato', 'dron', 'drone', 'vuelo', 'topografia', 'topografía'}
 FRASES_CARPETA = ('nube de punto', 'nubes de punto', 'point cloud', 'pointcloud', 'ortofoto', 'ortomosaico')
 
 SI, NO, MIX = '☑', '☐', '◩'
@@ -81,7 +84,10 @@ def carpeta_pesada(nombre):
     low = nombre.lower()
     if any(f in low for f in FRASES_CARPETA):
         return True
-    return any(t in PALABRAS_CARPETA for t in re.split(r'[^a-z0-9áéíóúñ]+', low))
+    palabras = [t for t in re.split(r'[^a-z0-9áéíóúñ]+', low) if t]
+    if any(t in PALABRAS_CARPETA for t in palabras):
+        return True
+    return 'las' in palabras and all(t == 'las' or t.isdigit() or t in ACOMPANAN_LAS for t in palabras)
 
 
 class Nodo:

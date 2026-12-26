@@ -22,6 +22,7 @@ No requiere instalación ni Python.
    Se copia el CONTENIDO del origen dentro del destino.
 3. "Analizar origen": muestra el árbol con tamaño total y lo que se copiará.
    - Las carpetas con nombre de nube / ortofoto / DEM / LiDAR se desmarcan solas (en naranjo).
+     «LAS» solo cuenta si es el nombre de la carpeta (LAS, 01.LAS), no dentro de una frase.
    - Los tipos marcados arriba (.las .laz .e57 .tif .ecw ...) se excluyen en TODAS las carpetas.
    - Opcional: excluir archivos mayores a N MB, u otras extensiones.
 4. Clic en el nombre de una carpeta = marcar/desmarcar con todo su contenido.
